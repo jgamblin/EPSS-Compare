@@ -38,7 +38,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+          # No `cache: pip`: on no-new-data runs the install step is skipped, and
+          # setup-python's post step fails the job when there is no pip cache to save.
 
       - name: Discover latest beta date
         id: discover
