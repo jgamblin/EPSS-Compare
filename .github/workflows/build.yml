@@ -34,11 +34,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      # No pip cache here: on the scheduled "no new data" path nothing is
+      # pip-installed, and setup-python's post-job cache save then fails with
+      # "Cache folder path is retrieved for pip but doesn't exist on disk".
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
       - name: Discover latest beta date
         id: discover
@@ -72,6 +74,13 @@ jobs:
             echo "No new beta data since last build — skipping."
             echo "built=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Enable pip cache
+        if: steps.decide.outputs.built == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
 
       - name: Install dependencies
         if: steps.decide.outputs.built == 'true'
