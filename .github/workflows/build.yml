@@ -38,7 +38,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+          # No `cache: pip` here: on scheduled runs with no new data the job skips
+          # `pip install`, so ~/.cache/pip never exists and setup-python's post-step
+          # fails the whole run with "Cache folder path ... doesn't exist on disk".
 
       - name: Discover latest beta date
         id: discover
