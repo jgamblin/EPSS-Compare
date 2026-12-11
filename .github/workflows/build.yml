@@ -38,7 +38,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+          # No pip cache: on skip days nothing is installed, so ~/.cache/pip never
+          # exists and setup-python's post-job cache save fails the whole run.
 
       - name: Discover latest beta date
         id: discover
